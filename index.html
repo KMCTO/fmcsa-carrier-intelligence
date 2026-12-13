@@ -37,7 +37,7 @@
 <section class="hero">
 <h1>Carrier vetting data from FMCSA records, dated and verifiable</h1>
 <p class="lede">Authority, insurance-filing, inspection, crash and identity-linkage facts for any US motor carrier, built from FMCSA's public data. Run a check in your browser, call an HTTP API, or connect an AI agent over MCP or A2A. You pay per call, only when a call returns records.</p>
-<div class="actions"><a class="btn" href="check/">Run a check</a><a class="btn secondary" href="docs/">Read the docs</a><a class="btn secondary" href="request-key/">Request a free key</a></div>
+<div class="actions"><a class="btn" href="check/">Run a check</a><a class="btn secondary" href="docs/">Read the docs</a><a class="btn secondary" href="request-key/">Request an evaluation key</a></div>
 <p class="badges"><a href="https://agenteconomy.report/s/fmcsa-mcp-843680657471.us-central1.run.app"><img src="https://agenteconomy.report/s/fmcsa-mcp-843680657471.us-central1.run.app.verified.svg" alt="Verified owner on the Agent Economy Report" height="20" onerror="this.closest('a').hidden = true"></a> <a href="https://mcptry.com/servers/io.github.KMCTO/fmcsa-carrier-intelligence"><img src="https://mcptry.com/badge/io.github.KMCTO/fmcsa-carrier-intelligence" alt="mcptry live status and score" height="20" onerror="this.closest('a').hidden = true"></a></p>
 <p class="badges"><a href="https://mcprush.com/to/fmcsa-carrier-intelligence-mcp?ref=badge"><img src="https://mcprush.com/badge/fmcsa-carrier-intelligence-mcp/card.svg" alt="FMCSA Carrier Intelligence MCP server: tool-list grade A on mcprush" width="380" height="200" style="max-width:100%;height:auto" loading="lazy" onerror="this.closest('p').hidden = true"></a></p>
 </section>
@@ -56,7 +56,7 @@
 <h2>Get started</h2>
 <ol class="steps">
 <li><strong>Try it free</strong>Turn an MC number into a USDOT number, or screen a carrier, on the <a href="lookup/">free lookup page</a>. No sign-up.</li>
-<li><strong>Get access</strong><a href="request-key/">Request a free evaluation key</a> with $5 of credit, or pay per call in USDC with <a href="https://www.x402.org/">x402</a>. No wallet needed with a key.</li>
+<li><strong>Get access</strong><a href="request-key/">Request an evaluation key</a> (reviewed by hand), or pay per call in USDC with <a href="https://www.x402.org/">x402</a>. No wallet needed with a key.</li>
 <li><strong>Run checks or connect an agent</strong>Run checks in your browser on <a href="check/">Run a check</a>, call the <a href="docs/">HTTP API</a>, or add the MCP server to Claude, Cursor or another client.</li>
 </ol>
 
@@ -107,7 +107,7 @@
 <li><strong>Cursor:</strong> add to <code>.cursor/mcp.json</code>:
 <pre><code>{"mcpServers": {"fmcsa-carrier": {"url": "https://fmcsa-mcp-843680657471.us-central1.run.app/mcp"}}}</code></pre></li>
 </ul>
-<p>The free tools need no sign-up or key and work in any MCP client. A paid tool answers with an x402 payment request, so paying needs an x402-capable client and a USDC wallet on Solana, Base or Polygon; see <a href="for-agents/">For agents</a>. No wallet? <a href="request-key/">Request a free evaluation API key</a>. New to the Montgomery ruling? Read <a href="guides/after-montgomery/">what a carrier-selection file should show</a>.</p>
+<p>The free tools need no sign-up or key and work in any MCP client. A paid tool answers with an x402 payment request, so paying needs an x402-capable client and a USDC wallet on Solana, Base or Polygon; see <a href="for-agents/">For agents</a>. No wallet? <a href="request-key/">Request an evaluation API key</a>. New to the Montgomery ruling? Read <a href="guides/after-montgomery/">what a carrier-selection file should show</a>.</p>
 
 <h2>About the data</h2>
 <p>The data comes from FMCSA's public open-data releases (the carrier census, licensing and insurance filings, out-of-service orders, revocations, SMS safety measures and crash records). It is refreshed regularly, and every response states the date its records are current as of. One caveat matters: FMCSA stopped updating its legacy licensing and insurance archives on 2026-05-14, so for about 72% of Active-authority carriers the authority and insurance-on-file fields describe that date (these carry the flag <code>authority_status_is_legacy_li_not_motus</code>). FMCSA builds its own snapshots from a database up to 24 hours old and states that it does not reflect real-time data, so treat any answer as of its stated date, never as live. This service is not affiliated with, endorsed by, or operated by FMCSA or the US Department of Transportation.</p>

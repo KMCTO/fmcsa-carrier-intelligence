@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request a free FMCSA carrier API key ($5 credit)</title>
-<meta name="description" content="Ask for a free evaluation API key for FMCSA Carrier Intelligence. $5 of credit, reviewed by hand, usually within one business day.">
+<title>Request an evaluation API key for carrier-vetting tools</title>
+<meta name="description" content="For teams building carrier-vetting tools for brokerages, shippers and 3PLs. Each request is read by hand: tell us what you are building and for whom.">
 <link rel="canonical" href="https://carriers.4sakeco.com/request-key/">
 <link rel="icon" type="image/svg+xml" href="../logo.svg">
 <link rel="icon" href="../icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FMCSA Carrier Intelligence">
-<meta property="og:title" content="Request a free FMCSA carrier API key ($5 credit)">
-<meta property="og:description" content="Ask for a free evaluation API key for FMCSA Carrier Intelligence. $5 of credit, reviewed by hand, usually within one business day.">
+<meta property="og:title" content="Request an evaluation API key for carrier-vetting tools">
+<meta property="og:description" content="For teams building carrier-vetting tools for brokerages, shippers and 3PLs. Each request is read by hand: tell us what you are building and for whom.">
 <meta property="og:url" content="https://carriers.4sakeco.com/request-key/">
 <meta property="og:image" content="https://carriers.4sakeco.com/og.png?v=2">
 <link rel="stylesheet" href="../style.css">
@@ -37,11 +37,13 @@ button[disabled] { opacity: .6; cursor: default; }
 </header>
 <main>
 <h1>Request an API key</h1>
-<p class="lede">Paying with a card or invoice is not set up yet. If you build or run carrier-vetting tools for a brokerage, shipper or 3PL, ask for a free evaluation key instead.</p>
+<p class="lede">Paying with a card or invoice is not set up yet. If you build or run carrier-vetting tools for a brokerage, shipper or 3PL, ask for an evaluation key instead.</p>
 
 <p>Not sure what to look for in a carrier? Read <a href="../guides/after-montgomery/">what a carrier-selection file should show</a>.</p>
 
-<p>A key comes with <strong>$5 of credit</strong>, enough for about 50 carrier selection records or 500 carrier lookups. You can run checks in your browser on the <a href="../check/">Run a check</a> page, set the key once in your MCP client, or send it as a header. A call is charged only when it returns records. We read each request by hand, usually within one business day, and email you the key and how to use it.</p>
+<p>A key comes with a small amount of evaluation credit, set when we review the request, enough to try the tools on real carriers. You can run checks in your browser on the <a href="../check/">Run a check</a> page, set the key once in your MCP client, or send it as a header. A call is charged only when it returns records. We read each request by hand, usually within one business day, and email you the key and how to use it. Requests that do not say what they are for are declined.</p>
+
+<p>The API returns safety, authority, insurance and identity signals about a carrier. It does not return carrier names, addresses, phone numbers or email addresses, so it is not a source of sales leads.</p>
 
 <form id="keyform" novalidate>
   <label for="name">Your name</label>
@@ -61,8 +63,8 @@ button[disabled] { opacity: .6; cursor: default; }
     <option value="ai_builder">Building an AI agent for logistics</option>
     <option value="other">Something else</option>
   </select>
-  <label for="use_case">What would you use it for? (optional)</label>
-  <textarea id="use_case" name="use_case" maxlength="600"></textarea>
+  <label for="use_case">What are you building, and for whom?</label>
+  <textarea id="use_case" name="use_case" minlength="20" maxlength="600" required></textarea>
   <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="check"><label><input id="accept" name="accept_terms" type="checkbox" required> <span>I have read the <a href="../terms/">Terms of Service</a> and <a href="../privacy/">Privacy Policy</a>.</span></label></div>
   <button id="submit" type="submit">Request a key</button>
@@ -84,6 +86,7 @@ button[disabled] { opacity: .6; cursor: default; }
   function show(kind, text) { result.className = kind; result.textContent = text; }
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (form.use_case.value.trim().length < 20) { show("err", "Tell us what you are building and for whom, in a sentence or two."); form.use_case.focus(); return; }
     var body = {
       name: form.name.value, email: form.email.value, company: form.company.value, role: form.role.value,
       use_case: form.use_case.value, website: form.website.value, accept_terms: form.accept_terms.checked

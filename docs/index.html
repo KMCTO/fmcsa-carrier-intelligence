@@ -41,7 +41,7 @@
 <h2>Authentication</h2>
 <p>Free tools need nothing. A paid tool accepts either of two ways to pay:</p>
 <ol>
-<li><strong>An API key</strong> with prepaid credit. Send it on every call as <code>Authorization: Bearer fmk_...</code> or <code>X-API-Key: fmk_...</code>. This is the route for teams without a crypto wallet. <a href="../request-key/">Request a free evaluation key</a> ($5 of credit, reviewed by hand).</li>
+<li><strong>An API key</strong> with prepaid credit. Send it on every call as <code>Authorization: Bearer fmk_...</code> or <code>X-API-Key: fmk_...</code>. This is the route for teams without a crypto wallet. <a href="../request-key/">Request an evaluation key</a> (reviewed by hand).</li>
 <li><strong>x402</strong>, USDC on Solana, Base or Polygon, paid per call with no account. A paid call without a key or payment gets an HTTP 402 stating its price. The payment flow is on <a href="../for-agents/">For agents</a>.</li>
 </ol>
 <p>A call is charged only when it returns records. A USDOT number that does not exist, a search with zero results, or a service error costs nothing. With a key, each response carries <code>x-credit-remaining-atomic</code>, your balance in millionths of a dollar. An unknown or revoked key gets 401. A key with too little credit gets the normal 402, so that call can still be paid with x402.</p>
@@ -118,7 +118,7 @@
 <li>Identity-linkage fields are data patterns, not findings of fraud. The responses never name or point at another carrier.</li>
 <li>The data describes regulated motor carriers as business entities. It is not a consumer report and must not be used as one. See the <a href="../terms/">Terms</a>.</li>
 </ul>
-<p>Questions, or want a key? <a href="../request-key/">Request a free evaluation key</a>.</p>
+<p>Questions, or want a key? <a href="../request-key/">Request an evaluation key</a>.</p>
 </main>
 <footer>
   <p>&copy; 2026 4SAKE Agent Co &middot; <a href="../terms/">Terms of Service</a> &middot; <a href="../privacy/">Privacy Policy</a> &middot; <a href="../terms/#contact">Contact</a></p>
